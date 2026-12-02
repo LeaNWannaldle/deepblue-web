@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>深蓝 · 个人作品集（演示数据）</title>
+  <meta name="description" content="电控组第二轮考核 · 前端方向的个人作品集演示站点">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#about">
+        <span class="brand-mark" aria-hidden="true">◧</span>
+        <span>深蓝<span class="brand-dot">·</span>作品集</span>
+      </a>
+
+      <nav class="site-nav" aria-label="主导航">
+        <ul>
+          <li><a href="#about">介绍</a></li>
+          <li><a href="#skills">技能</a></li>
+          <li><a href="#projects">项目</a></li>
+          <li><a href="#contact">联系</a></li>
+        </ul>
+      </nav>
+
+      <button id="theme-toggle" class="theme-btn" type="button" aria-pressed="false">
+        <span class="theme-dot" aria-hidden="true"></span>深色模式
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="about" class="section hero">
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow">电控组 · 第二轮考核 · 前端方向</p>
+          <h1 id="profile-name">深蓝</h1>
+          <p class="tagline" id="profile-tagline"></p>
+          <p class="intro" id="profile-intro"></p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">看项目</a>
+            <a class="btn" href="#contact">联系我</a>
+          </div>
+          <p class="note">本页的人名、经历与项目数据均为<strong>演示内容</strong>，不代表真实履历。</p>
+        </div>
+
+        <figure class="hero-figure">
+          <img src="./assets/avatar.svg" alt="头像占位图（演示）" width="220" height="220">
+          <figcaption>头像为占位图</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="wrap">
+        <h2 class="section-title">技能</h2>
+        <p class="section-sub">按自评熟练度展示，均为演示数据。</p>
+        <ul class="skill-list" id="skill-list"></ul>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="wrap">
+        <h2 class="section-title">项目</h2>
+        <p class="section-sub">
+          项目数据存放在 <code>js/data.js</code>，渲染逻辑在 <code>js/main.js</code>，两者分开组织。
+        </p>
+
+        <div class="filter-bar">
+          <div class="filter-group" id="project-filters" role="group" aria-label="按分类筛选项目"></div>
+          <p class="filter-count" id="project-count" aria-live="polite"></p>
+        </div>
+
+        <ul class="project-grid" id="project-grid"></ul>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="wrap">
+        <h2 class="section-title">联系</h2>
+        <p class="section-sub">以下均为演示联系方式，请勿当真。</p>
+        <ul class="contact-list">
+          <li><span class="contact-key">邮箱</span><a id="contact-email" href="mailto:demo@example.com">demo@example.com</a></li>
+          <li><span class="contact-key">GitHub</span><a id="contact-github" href="https://github.com/" rel="noopener noreferrer">github.com（演示）</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© <span id="year">2026</span> 深蓝 · 电控组第二轮考核作品集（演示数据）</p>
+    </div>
+  </footer>
+
+  <script src="./js/data.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>

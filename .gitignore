@@ -1,0 +1,24 @@
+# 忽略依赖目录
+node_modules/
+
+# 忽略构建输出
+dist/
+build/
+.cache/
+
+# 本地敏感配置（绝不提交密钥）
+.env
+.env.*
+!.env.example
+
+# 编辑器与系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 临时文件与日志
+*.tmp
+*.log
+~$*
