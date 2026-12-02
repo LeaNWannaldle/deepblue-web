@@ -2,10 +2,11 @@
  * 渲染与交互逻辑
  * ------------------------------------------------------------------
  * 只负责"怎么显示"，不负责"显示什么"；数据全部来自 data.js 的 SITE_DATA。
- * 两个重点：
+ * 三个重点：
  *   1. 主题选择写入 localStorage，读写都包在 try/catch 里，
  *      存储不可用时网站照常显示与切换，不会因为异常停止运行。
  *   2. 分类筛选按 data.js 的 categories 生成按钮，切换后数量与列表保持一致。
+ *   3. 关键词搜索与分类筛选可以叠加：先按分类缩小范围，再按名称/简介过滤。
  */
 (function () {
   "use strict";
@@ -143,17 +144,28 @@
   var gridEl = document.getElementById("project-grid");
   var filtersEl = document.getElementById("project-filters");
   var countEl = document.getElementById("project-count");
+  var searchEl = document.getElementById("project-search");
+  var emptyEl = document.getElementById("project-empty");
 
   var projects = data.projects || [];
   var categories = data.categories || [{ id: "all", label: "全部" }];
   var activeCategory = categories[0].id;
+  var query = "";
 
-  function projectsIn(categoryId) {
-    if (categoryId === "all") {
-      return projects;
+  /* 关键词同时匹配名称与简介，忽略大小写 */
+  function matchesQuery(project, keyword) {
+    if (!keyword) {
+      return true;
     }
+    var haystack = (project.name + " " + project.summary).toLowerCase();
+    return haystack.indexOf(keyword) !== -1;
+  }
+
+  /* 分类与关键词是"且"的关系：两个条件都要满足 */
+  function visibleProjects() {
     return projects.filter(function (item) {
-      return item.category === categoryId;
+      var inCategory = activeCategory === "all" || item.category === activeCategory;
+      return inCategory && matchesQuery(item, query);
     });
   }
 
@@ -214,12 +226,16 @@
       return;
     }
 
-    var visible = projectsIn(activeCategory);
+    var visible = visibleProjects();
 
     gridEl.textContent = "";
     visible.forEach(function (project) {
       gridEl.appendChild(buildCard(project));
     });
+
+    if (emptyEl) {
+      emptyEl.hidden = visible.length !== 0;
+    }
 
     if (countEl) {
       countEl.textContent =
@@ -256,6 +272,13 @@
       filtersEl.appendChild(button);
     });
     syncFilterState();
+  }
+
+  if (searchEl) {
+    searchEl.addEventListener("input", function () {
+      query = searchEl.value.trim().toLowerCase();
+      renderProjects();
+    });
   }
 
   buildFilters();
