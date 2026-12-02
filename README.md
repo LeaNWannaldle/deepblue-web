@@ -11,6 +11,7 @@
 - 五个版块：导航、个人介绍、技能、项目、联系；
 - 至少三个项目，至少两种分类，数据与渲染逻辑分离；
 - 分类筛选：全部 / 按分类，切换后数量与列表一致；
+- 关键词搜索：按项目名称或简介过滤，可与分类筛选叠加（G2 增量开发）；
 - 深浅主题切换，刷新后保留（localStorage，读写都有容错）；
 - 360px 与 1280px 视口下可用，无非必要横向滚动；
 - 语义化结构、图片替代文本、键盘可操作、焦点可见；
@@ -76,6 +77,7 @@ python -m http.server 8000 --directory site
 | 三个以上项目、两种以上分类 | `site/js/data.js` 的 `projects`（4 个）与 `categories`（嵌入式 / 前端 / 工具脚本） |
 | 数据与渲染分离 | 数据在 `data.js`，渲染在 `main.js`，`index.html` 不含硬编码项目 |
 | 分类筛选 | `main.js` 的 `renderProjects()` 与 `syncFilterState()`，计数同步更新 |
+| 关键词搜索 | `main.js` 的 `matchesQuery()` / `visibleProjects()`，输入框在 `index.html` |
 | 主题切换与持久化 | `main.js` 顶部主题逻辑，键名 `deepblue.theme`，读写都包 `try/catch` |
 | 响应式 | `css/style.css` 的 `@media (max-width: 820px / 420px)` |
 | 可访问性 | 语义标签、`alt`、`:focus-visible`、`aria-pressed`、`aria-live`、跳转链接 |
