@@ -1,13 +1,3 @@
-/*
- * 渲染与交互逻辑
- * ------------------------------------------------------------------
- * 只负责"怎么显示"，不负责"显示什么"；数据全部来自 data.js 的 SITE_DATA。
- * 三个重点：
- *   1. 主题选择写入 localStorage，读写都包在 try/catch 里，
- *      存储不可用时网站照常显示与切换，不会因为异常停止运行。
- *   2. 分类筛选按 data.js 的 categories 生成按钮，切换后数量与列表保持一致。
- *   3. 关键词搜索与分类筛选可以叠加：先按分类缩小范围，再按名称/简介过滤。
- */
 (function () {
   "use strict";
 
@@ -18,7 +8,6 @@
 
   var root = document.documentElement;
 
-  /* ---------------- 本地存储：失败时静默降级 ---------------- */
   var storage = {
     get: function (key) {
       try {
@@ -37,7 +26,6 @@
     }
   };
 
-  /* ---------------- 深浅主题 ---------------- */
   var THEME_KEY = "deepblue.theme";
   var themeButton = document.getElementById("theme-toggle");
 
@@ -71,7 +59,6 @@
     });
   }
 
-  /* ---------------- 个人介绍与联系方式 ---------------- */
   var profile = data.profile || {};
 
   function setText(id, text) {
@@ -99,7 +86,6 @@
 
   setText("year", String(new Date().getFullYear()));
 
-  /* ---------------- 技能列表 ---------------- */
   var skillList = document.getElementById("skill-list");
   if (skillList) {
     (data.skills || []).forEach(function (skill) {
@@ -140,7 +126,6 @@
     });
   }
 
-  /* ---------------- 项目筛选与渲染 ---------------- */
   var gridEl = document.getElementById("project-grid");
   var filtersEl = document.getElementById("project-filters");
   var countEl = document.getElementById("project-count");
@@ -152,7 +137,6 @@
   var activeCategory = categories[0].id;
   var query = "";
 
-  /* 关键词同时匹配名称与简介，忽略大小写 */
   function matchesQuery(project, keyword) {
     if (!keyword) {
       return true;
@@ -161,7 +145,6 @@
     return haystack.indexOf(keyword) !== -1;
   }
 
-  /* 分类与关键词是"且"的关系：两个条件都要满足 */
   function visibleProjects() {
     return projects.filter(function (item) {
       var inCategory = activeCategory === "all" || item.category === activeCategory;
