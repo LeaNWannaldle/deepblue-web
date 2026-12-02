@@ -1,12 +1,3 @@
-/*
- * 渲染与交互逻辑
- * ------------------------------------------------------------------
- * 只负责"怎么显示"，不负责"显示什么"；数据全部来自 data.js 的 SITE_DATA。
- * 两个重点：
- *   1. 主题选择写入 localStorage，读写都包在 try/catch 里，
- *      存储不可用时网站照常显示与切换，不会因为异常停止运行。
- *   2. 分类筛选按 data.js 的 categories 生成按钮，切换后数量与列表保持一致。
- */
 (function () {
   "use strict";
 
@@ -17,7 +8,6 @@
 
   var root = document.documentElement;
 
-  /* ---------------- 本地存储：失败时静默降级 ---------------- */
   var storage = {
     get: function (key) {
       try {
@@ -36,7 +26,6 @@
     }
   };
 
-  /* ---------------- 深浅主题 ---------------- */
   var THEME_KEY = "deepblue.theme";
   var themeButton = document.getElementById("theme-toggle");
 
@@ -70,7 +59,6 @@
     });
   }
 
-  /* ---------------- 个人介绍与联系方式 ---------------- */
   var profile = data.profile || {};
 
   function setText(id, text) {
@@ -98,7 +86,6 @@
 
   setText("year", String(new Date().getFullYear()));
 
-  /* ---------------- 技能列表 ---------------- */
   var skillList = document.getElementById("skill-list");
   if (skillList) {
     (data.skills || []).forEach(function (skill) {
@@ -139,21 +126,29 @@
     });
   }
 
-  /* ---------------- 项目筛选与渲染 ---------------- */
   var gridEl = document.getElementById("project-grid");
   var filtersEl = document.getElementById("project-filters");
   var countEl = document.getElementById("project-count");
+  var searchEl = document.getElementById("project-search");
+  var emptyEl = document.getElementById("project-empty");
 
   var projects = data.projects || [];
   var categories = data.categories || [{ id: "all", label: "全部" }];
   var activeCategory = categories[0].id;
+  var query = "";
 
-  function projectsIn(categoryId) {
-    if (categoryId === "all") {
-      return projects;
+  function matchesQuery(project, keyword) {
+    if (!keyword) {
+      return true;
     }
+    var haystack = (project.name + " " + project.summary).toLowerCase();
+    return haystack.indexOf(keyword) !== -1;
+  }
+
+  function visibleProjects() {
     return projects.filter(function (item) {
-      return item.category === categoryId;
+      var inCategory = activeCategory === "all" || item.category === activeCategory;
+      return inCategory && matchesQuery(item, query);
     });
   }
 
@@ -214,12 +209,16 @@
       return;
     }
 
-    var visible = projectsIn(activeCategory);
+    var visible = visibleProjects();
 
     gridEl.textContent = "";
     visible.forEach(function (project) {
       gridEl.appendChild(buildCard(project));
     });
+
+    if (emptyEl) {
+      emptyEl.hidden = visible.length !== 0;
+    }
 
     if (countEl) {
       countEl.textContent =
@@ -256,6 +255,13 @@
       filtersEl.appendChild(button);
     });
     syncFilterState();
+  }
+
+  if (searchEl) {
+    searchEl.addEventListener("input", function () {
+      query = searchEl.value.trim().toLowerCase();
+      renderProjects();
+    });
   }
 
   buildFilters();

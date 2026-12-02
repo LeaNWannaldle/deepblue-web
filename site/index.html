@@ -71,10 +71,15 @@
 
         <div class="filter-bar">
           <div class="filter-group" id="project-filters" role="group" aria-label="按分类筛选项目"></div>
+          <div class="search-field">
+            <label class="sr-only" for="project-search">按关键词搜索项目</label>
+            <input id="project-search" type="search" placeholder="搜索项目名称或简介" autocomplete="off">
+          </div>
           <p class="filter-count" id="project-count" aria-live="polite"></p>
         </div>
 
         <ul class="project-grid" id="project-grid"></ul>
+        <p class="empty-hint" id="project-empty" hidden>没有匹配的项目，换个关键词试试。</p>
       </div>
     </section>
 
