@@ -13,14 +13,16 @@
     {
       name: "捧腹大笑",
       desc: "笑到弯腰，接一个确实好笑的梗",
-      image: "./assets/pengfu.gif",
+      image: "./assets/pengfu.webp",
+      gif: "./assets/pengfu.gif",
       focus: "50% 22%",
       effect: "gif"
     },
     {
       name: "点赞",
       desc: "把大拇指伸到镜头前，给你一个大赞",
-      image: "./assets/dianzan.gif",
+      image: "./assets/dianzan.webp",
+      gif: "./assets/dianzan.gif",
       focus: "48% 20%",
       effect: "gif"
     },
@@ -34,7 +36,8 @@
     {
       name: "龙行龘龘",
       desc: "一路跑着，突然摔了个跟头",
-      image: "./assets/longxing.gif",
+      image: "./assets/longxing.webp",
+      gif: "./assets/longxing.gif",
       focus: "50% 22%",
       effect: "gif"
     },

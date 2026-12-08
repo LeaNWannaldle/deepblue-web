@@ -106,6 +106,15 @@
       img.loading = "lazy";
       thumb.appendChild(img);
 
+      if (skill.gif) {
+        li.addEventListener("mouseenter", function () {
+          img.src = skill.gif;
+        });
+        li.addEventListener("mouseleave", function () {
+          img.src = skill.image;
+        });
+      }
+
       var name = document.createElement("h3");
       name.className = "skill-name";
       name.textContent = skill.name;
