@@ -14,37 +14,43 @@
       name: "捧腹大笑",
       desc: "笑到弯腰，接一个确实好笑的梗",
       image: "./assets/pengfu.gif",
-      focus: "50% 22%"
+      focus: "50% 22%",
+      effect: "gif"
     },
     {
       name: "点赞",
       desc: "把大拇指伸到镜头前，给你一个大赞",
       image: "./assets/dianzan.gif",
-      focus: "48% 20%"
+      focus: "48% 20%",
+      effect: "gif"
     },
     {
       name: "变成奶蛋",
       desc: "缩成一颗圆滚滚的奶蛋，安静待着",
       image: "./assets/naidan.webp",
-      focus: "50% 38%"
+      focus: "50% 12%",
+      effect: "zoom"
     },
     {
       name: "龙行龘龘",
       desc: "一路跑着，突然摔了个跟头",
       image: "./assets/longxing.gif",
-      focus: "50% 22%"
+      focus: "50% 22%",
+      effect: "gif"
     },
     {
       name: "侧眼看你",
       desc: "双手放在肚前，侧眼观察一下",
       image: "./assets/ceyan.webp",
-      focus: "50% 16%"
+      focus: "50% 7%",
+      effect: "zoom"
     },
     {
       name: "奶问",
       desc: "一手抬起，认真打个招呼",
       image: "./assets/naiwen.webp",
-      focus: "50% 20%"
+      focus: "50% 20%",
+      effect: "shake"
     }
   ],
 

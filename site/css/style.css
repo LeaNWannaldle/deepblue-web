@@ -376,19 +376,42 @@ code {
   transition: transform .45s cubic-bezier(.2, .8, .3, 1);
 }
 
-.skill-thumb img[src$=".webp"] {
+.skill-card[data-effect="zoom"] .skill-thumb img {
   transform-origin: var(--focus, 50% 22%);
 }
 
-.skill-card:hover .skill-thumb img[src$=".webp"] {
+.skill-card[data-effect="zoom"]:hover .skill-thumb img {
   transform: scale(2.4);
 }
 
-.skill-card:hover .skill-thumb img[src$=".gif"] {
+.skill-card[data-effect="gif"]:hover .skill-thumb img {
   transform: scale(1.12);
 }
 
-.skill-card:has(.skill-thumb img[src$=".webp"]) .skill-thumb {
+.skill-card[data-effect="shake"]:hover .skill-thumb img {
+  animation: shakeOnce .55s ease-in-out 1;
+}
+
+@keyframes shakeOnce {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0);
+  }
+  20% {
+    transform: translateX(-3px) rotate(-2deg);
+  }
+  40% {
+    transform: translateX(3px) rotate(2deg);
+  }
+  60% {
+    transform: translateX(-2px) rotate(-1deg);
+  }
+  80% {
+    transform: translateX(2px) rotate(1deg);
+  }
+}
+
+.skill-card[data-effect="zoom"] .skill-thumb {
   animation: bob 3.6s ease-in-out infinite;
 }
 
