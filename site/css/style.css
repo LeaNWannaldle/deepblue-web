@@ -11,7 +11,7 @@
   --ring: #dba800;
   --shadow: 0 2px 0 rgba(245, 197, 24, .35), 0 14px 30px rgba(120, 100, 40, .10);
   --radius: 18px;
-  --wrap: 1080px;
+  --wrap: 1360px;
 }
 
 [data-theme="dark"] {
@@ -43,7 +43,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-size: 16px;
+  font-size: 21px;
   line-height: 1.7;
   overflow-wrap: break-word;
   transition: background .25s ease, color .25s ease;
@@ -165,10 +165,10 @@ code {
 
 .site-nav a {
   display: inline-block;
-  padding: 8px 12px;
+  padding: 9px 14px;
   border-radius: 8px;
   color: var(--text-dim);
-  font-size: .95rem;
+  font-size: 1.1rem;
   text-decoration: none;
 }
 
@@ -181,14 +181,14 @@ code {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 40px;
-  padding: 0 14px;
+  min-height: 48px;
+  padding: 0 18px;
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--surface);
   color: var(--text);
   font: inherit;
-  font-size: .9rem;
+  font-size: 1.05rem;
   cursor: pointer;
 }
 
@@ -218,7 +218,7 @@ code {
   gap: 32px;
   width: max-content;
   padding: 8px 0;
-  font-size: .82rem;
+  font-size: .95rem;
   font-weight: 700;
   letter-spacing: .18em;
   white-space: nowrap;
@@ -228,7 +228,7 @@ code {
 /* ---------------- 版块 ---------------- */
 
 .section {
-  padding: 56px 0;
+  padding: 76px 0;
 }
 
 .hero {
@@ -247,13 +247,13 @@ body.is-scrolled .hero {
 }
 
 .section-title {
-  font-size: 1.6rem;
+  font-size: 2.1rem;
 }
 
 .section-sub {
-  margin: 8px 0 24px;
+  margin: 8px 0 28px;
   color: var(--text-dim);
-  font-size: .95rem;
+  font-size: 1.1rem;
 }
 
 /* ---------------- 首屏 ---------------- */
@@ -268,19 +268,19 @@ body.is-scrolled .hero {
 .eyebrow {
   margin: 0 0 10px;
   color: var(--accent-deep);
-  font-size: .8rem;
+  font-size: .95rem;
   font-weight: 600;
   letter-spacing: .14em;
 }
 
 .hero-text h1 {
-  font-size: clamp(2.1rem, 5vw, 3rem);
+  font-size: clamp(2.8rem, 6vw, 4.1rem);
   letter-spacing: -.01em;
 }
 
 .tagline {
   margin: 12px 0 0;
-  font-size: 1.05rem;
+  font-size: 1.3rem;
   font-weight: 500;
 }
 
@@ -301,13 +301,13 @@ body.is-scrolled .hero {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
-  padding: 0 20px;
+  min-height: 56px;
+  padding: 0 28px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 14px;
   background: var(--surface);
   color: var(--text);
-  font-size: .95rem;
+  font-size: 1.15rem;
   text-decoration: none;
   transition: transform .18s ease, box-shadow .18s ease;
 }
@@ -325,8 +325,8 @@ body.is-scrolled .hero {
 }
 
 .note {
-  margin-top: 22px;
-  font-size: .85rem;
+  margin-top: 26px;
+  font-size: 1rem;
   color: var(--text-dim);
 }
 
@@ -337,9 +337,9 @@ body.is-scrolled .hero {
 
 .hero-figure img {
   width: 100%;
-  max-width: 340px;
+  max-width: 430px;
   margin: 0 auto;
-  border-radius: 26px;
+  border-radius: 28px;
   background: #ffffff;
   box-shadow: 0 8px 0 rgba(245, 197, 24, .55), 0 26px 44px rgba(120, 100, 40, .20);
   animation: floaty 6s ease-in-out infinite;
@@ -347,7 +347,7 @@ body.is-scrolled .hero {
 }
 
 body:not(.is-scrolled) .hero-figure img {
-  max-width: min(470px, 56vh);
+  max-width: min(620px, 66vh);
   border-radius: 0;
   background: transparent;
   box-shadow: none;
@@ -359,7 +359,7 @@ body:not(.is-scrolled) .hero-figure img {
 
 .skill-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 16px;
   margin: 0;
   padding: 0;
@@ -371,7 +371,7 @@ body:not(.is-scrolled) .hero-figure img {
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  padding: 18px 14px;
+  padding: 22px 18px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--surface);
@@ -383,9 +383,9 @@ body:not(.is-scrolled) .hero-figure img {
 .skill-thumb {
   display: grid;
   place-items: center;
-  width: 120px;
-  height: 120px;
-  border-radius: 22px;
+  width: 150px;
+  height: 150px;
+  border-radius: 26px;
   background: var(--bg-soft);
   overflow: hidden;
 }
@@ -448,13 +448,13 @@ body:not(.is-scrolled) .hero-figure img {
 
 .skill-name {
   margin: 0;
-  font-size: 1.02rem;
+  font-size: 1.25rem;
 }
 
 .skill-desc {
   margin: 0;
   color: var(--text-dim);
-  font-size: .84rem;
+  font-size: 1rem;
   line-height: 1.5;
 }
 
@@ -476,14 +476,14 @@ body:not(.is-scrolled) .hero-figure img {
 }
 
 .filter-btn {
-  min-height: 40px;
-  padding: 0 16px;
+  min-height: 48px;
+  padding: 0 20px;
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--surface);
   color: var(--text-dim);
   font: inherit;
-  font-size: .9rem;
+  font-size: 1.05rem;
   cursor: pointer;
   transition: transform .15s ease;
 }
@@ -513,14 +513,14 @@ body:not(.is-scrolled) .hero-figure img {
 
 .search-field input {
   width: 100%;
-  min-height: 40px;
-  padding: 0 14px;
+  min-height: 48px;
+  padding: 0 18px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 14px;
   background: var(--surface);
   color: var(--text);
   font: inherit;
-  font-size: .9rem;
+  font-size: 1.05rem;
 }
 
 .search-field input::placeholder {
@@ -541,7 +541,7 @@ body:not(.is-scrolled) .hero-figure img {
   flex-direction: column;
   gap: 10px;
   min-width: 0;
-  padding: 20px;
+  padding: 26px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--surface);
@@ -575,18 +575,18 @@ body:not(.is-scrolled) .hero-figure img {
 
 .project-name {
   margin: 8px 0 0;
-  font-size: 1.05rem;
+  font-size: 1.3rem;
 }
 
 .project-summary {
   margin: 0;
   color: var(--text-dim);
-  font-size: .9rem;
+  font-size: 1.05rem;
 }
 
 .project-link {
   margin: auto 0 0;
-  font-size: .88rem;
+  font-size: 1rem;
 }
 
 .is-muted {
@@ -619,7 +619,7 @@ body:not(.is-scrolled) .hero-figure img {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 12px;
-  padding: 14px 18px;
+  padding: 18px 22px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--surface);
@@ -628,7 +628,7 @@ body:not(.is-scrolled) .hero-figure img {
 .contact-key {
   min-width: 3em;
   color: var(--text-dim);
-  font-size: .85rem;
+  font-size: 1rem;
 }
 
 .site-footer {
@@ -725,8 +725,8 @@ body:not(.is-scrolled) .hero-figure img {
   }
 
   .skill-thumb {
-    width: 96px;
-    height: 96px;
+    width: 120px;
+    height: 120px;
   }
 }
 
