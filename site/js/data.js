@@ -42,7 +42,7 @@
       name: "侧眼看你",
       desc: "双手放在肚前，侧眼观察一下",
       image: "./assets/ceyan.webp",
-      focus: "50% 7%",
+      focus: "34% 7%",
       effect: "zoom"
     },
     {
