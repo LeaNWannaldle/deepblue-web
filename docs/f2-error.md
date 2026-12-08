@@ -26,5 +26,4 @@ Uncaught TypeError: Cannot read properties of null (reading 'addEventListener')
 打开页面，白底黑字，点一次变深色，再点一次变回浅色。控制台没有报错
 
 补充
-
 现在刷新页面会回到浅色，因为主题只存在内存里。要刷新后保留，需要写进 localStorage，这部分在 F3 里做了
