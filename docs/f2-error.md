@@ -18,7 +18,7 @@ Uncaught TypeError: Cannot read properties of null (reading 'addEventListener')
 
 把选择器改成：
 
-'const button = document.querySelector("#theme-toggle")';
+ `const button = document.querySelector("#theme-toggle")`;
 
 修复后的文件在 `practice/f2-theme-fix/index.html`。
 
