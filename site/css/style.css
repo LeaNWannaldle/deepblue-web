@@ -1,4 +1,4 @@
-:root {
+﻿:root {
   --bg: #fffdf3;
   --bg-soft: #fff6d8;
   --surface: #ffffff;
@@ -276,6 +276,7 @@ body.is-scrolled .hero {
 .hero-text h1 {
   font-size: clamp(2.8rem, 6vw, 4.1rem);
   letter-spacing: -.01em;
+  transition: font-size .65s cubic-bezier(.2, .8, .3, 1);
 }
 
 .tagline {
@@ -352,8 +353,8 @@ body:not(.is-scrolled) .hero-details {
 }
 
 body:not(.is-scrolled) .hero-text h1 {
-  font-size: clamp(4rem, 13vw, 9rem);
-  line-height: 1.05;
+  font-size: clamp(4.5rem, 11.5vw, 9.4rem);
+  line-height: 1.02;
 }
 
 body.is-scrolled .eyebrow,
@@ -362,7 +363,7 @@ body.is-scrolled .hero-details {
 }
 
 body:not(.is-scrolled) .hero-figure img {
-  max-width: min(760px, 78vh);
+  max-width: min(830px, 80vh);
   border-radius: 0;
   background: transparent;
   box-shadow: none;
