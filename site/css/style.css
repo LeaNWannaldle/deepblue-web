@@ -231,6 +231,17 @@ code {
   padding: 56px 0;
 }
 
+.hero {
+  display: grid;
+  align-items: center;
+  min-height: calc(100vh - 100px);
+  transition: min-height .55s ease;
+}
+
+body.is-scrolled .hero {
+  min-height: 0;
+}
+
 .section + .section {
   border-top: 1px solid var(--border);
 }
@@ -332,6 +343,16 @@ code {
   background: #ffffff;
   box-shadow: 0 8px 0 rgba(245, 197, 24, .55), 0 26px 44px rgba(120, 100, 40, .20);
   animation: floaty 6s ease-in-out infinite;
+  transition: max-width .55s ease, border-radius .55s ease, box-shadow .55s ease, background-color .55s ease;
+}
+
+body:not(.is-scrolled) .hero-figure img {
+  max-width: min(470px, 56vh);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  -webkit-mask-image: linear-gradient(to right, #000 86%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 86%, transparent 100%);
 }
 
 /* ---------------- 技能 ---------------- */

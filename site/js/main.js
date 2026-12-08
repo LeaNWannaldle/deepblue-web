@@ -274,6 +274,19 @@
     });
   }
 
+  var isScrolled = false;
+
+  function syncHero() {
+    var next = window.scrollY > 60;
+    if (next !== isScrolled) {
+      isScrolled = next;
+      document.body.classList.toggle("is-scrolled", next);
+    }
+  }
+
+  window.addEventListener("scroll", syncHero, { passive: true });
+  syncHero();
+
   buildFilters();
   renderProjects();
 })();
