@@ -1,21 +1,45 @@
 window.SITE_DATA = {
   profile: {
-    nickname: "深蓝",
-    tagline: "电控组预备成员 · 喜欢把硬件信号接到网页上",
+    nickname: "奶娃",
+    tagline: "一只住在黄色宇宙里的奶蛙，负责接住所有想说的话",
     intro:
-      "我正在准备电控组的第二轮考核，方向选了前端软件。这个站点本身就是一个练习项目：" +
-      "用原生 HTML、CSS 和 JavaScript 搭出导航、介绍、技能、项目和联系五个部分，" +
-      "并且把数据、渲染和样式分开写，方便以后维护。",
+      "这个站点是奶娃的自我介绍页。从上到下依次是介绍、六种随时可以摆出来的姿势、做过的东西，以及联系方式。" +
+      "页面用原生 HTML、CSS 和 JavaScript 写成，数据单独放在 data.js 里。",
     email: "demo@example.com",
     github: "https://github.com/"
   },
 
   skills: [
-    { name: "HTML 语义化结构", level: 78, note: "header / nav / main / section，标题层级清楚" },
-    { name: "CSS 布局与响应式", level: 72, note: "Flex、Grid，360px 到 1280px 可用" },
-    { name: "JavaScript DOM 操作", level: 70, note: "创建节点、事件绑定、筛选渲染" },
-    { name: "Git 基础流程", level: 55, note: "提交、分支、Pull Request、revert" },
-    { name: "Arduino / ESP32 入门", level: 40, note: "点亮 LED、读按键，尚未独立完成串口解析" }
+    {
+      name: "捧腹大笑",
+      desc: "笑到弯腰，接一个确实好笑的梗",
+      image: "./assets/pengfu.webp"
+    },
+    {
+      name: "点赞",
+      desc: "把大拇指伸到镜头前，给你一个大赞",
+      image: "./assets/dianzan.webp"
+    },
+    {
+      name: "变成奶蛋",
+      desc: "缩成一颗圆滚滚的奶蛋，安静待着",
+      image: "./assets/naidan.webp"
+    },
+    {
+      name: "龙行龘龘",
+      desc: "一路跑着，突然摔了个跟头",
+      image: "./assets/longxing.webp"
+    },
+    {
+      name: "侧眼看你",
+      desc: "双手放在肚前，侧眼观察一下",
+      image: "./assets/ceyan.webp"
+    },
+    {
+      name: "奶问",
+      desc: "一手抬起，认真打个招呼",
+      image: "./assets/naiwen.webp"
+    }
   ],
 
   categories: [
@@ -39,8 +63,8 @@ window.SITE_DATA = {
       link: null
     },
     {
-      name: "个人作品集网站",
-      summary: "当前这个站点：五个版块、分类筛选、深浅主题记忆、360px 起可用。",
+      name: "奶娃作品集网站",
+      summary: "当前这个站点：五个版块、分类筛选、关键词搜索、深浅主题记忆。",
       category: "web",
       link: null
     },

@@ -88,40 +88,33 @@
 
   var skillList = document.getElementById("skill-list");
   if (skillList) {
-    (data.skills || []).forEach(function (skill) {
+    (data.skills || []).forEach(function (skill, index) {
       var li = document.createElement("li");
-      li.className = "skill-item";
+      li.className = "skill-card";
+      li.style.animationDelay = (index * 70) + "ms";
 
-      var head = document.createElement("div");
-      head.className = "skill-head";
+      var thumb = document.createElement("div");
+      thumb.className = "skill-thumb";
 
-      var name = document.createElement("span");
+      var img = document.createElement("img");
+      img.src = skill.image;
+      img.alt = skill.name + "的表情";
+      img.width = 200;
+      img.height = 200;
+      img.loading = "lazy";
+      thumb.appendChild(img);
+
+      var name = document.createElement("h3");
       name.className = "skill-name";
       name.textContent = skill.name;
-      head.appendChild(name);
 
-      var level = document.createElement("span");
-      level.className = "skill-level";
-      level.textContent = skill.level + "%";
-      head.appendChild(level);
+      var desc = document.createElement("p");
+      desc.className = "skill-desc";
+      desc.textContent = skill.desc || "";
 
-      var bar = document.createElement("div");
-      bar.className = "skill-bar";
-      bar.setAttribute("role", "img");
-      bar.setAttribute("aria-label", skill.name + " 自评熟练度 " + skill.level + "%");
-
-      var fill = document.createElement("span");
-      fill.className = "skill-fill";
-      fill.style.width = Math.max(0, Math.min(100, skill.level)) + "%";
-      bar.appendChild(fill);
-
-      var note = document.createElement("p");
-      note.className = "skill-note";
-      note.textContent = skill.note || "";
-
-      li.appendChild(head);
-      li.appendChild(bar);
-      li.appendChild(note);
+      li.appendChild(thumb);
+      li.appendChild(name);
+      li.appendChild(desc);
       skillList.appendChild(li);
     });
   }

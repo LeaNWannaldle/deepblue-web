@@ -18,9 +18,9 @@ deepblue-web/
 └─ site/                   网站代码
    ├─ index.html
    ├─ css/style.css
-   ├─ js/data.js           项目数据
+   ├─ js/data.js           介绍、技能、项目数据
    ├─ js/main.js           渲染和交互
-   └─ assets/avatar.svg
+   └─ assets/              头像和六张表情图
 ```
 
 ## 环境
