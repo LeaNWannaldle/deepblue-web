@@ -168,9 +168,15 @@
     var top = document.createElement("div");
     top.className = "project-top";
 
-    var tag = document.createElement("span");
+    var tag = document.createElement("button");
+    tag.type = "button";
     tag.className = "project-tag";
     tag.textContent = categoryLabel(project.category);
+    tag.addEventListener("click", function () {
+      activeCategory = project.category;
+      syncFilterState();
+      renderProjects();
+    });
     top.appendChild(tag);
 
     var h3 = document.createElement("h3");
