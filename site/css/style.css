@@ -380,6 +380,20 @@ code {
   transform: scale(1.08) rotate(-3deg);
 }
 
+.skill-card:has(.skill-thumb img[src$=".webp"]) .skill-thumb {
+  animation: bob 3.6s ease-in-out infinite;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-5px) scale(1.03);
+  }
+}
+
 .skill-name {
   margin: 0;
   font-size: 1.02rem;

@@ -13,12 +13,12 @@ window.SITE_DATA = {
     {
       name: "捧腹大笑",
       desc: "笑到弯腰，接一个确实好笑的梗",
-      image: "./assets/pengfu.webp"
+      image: "./assets/pengfu.gif"
     },
     {
       name: "点赞",
       desc: "把大拇指伸到镜头前，给你一个大赞",
-      image: "./assets/dianzan.webp"
+      image: "./assets/dianzan.gif"
     },
     {
       name: "变成奶蛋",
@@ -28,7 +28,7 @@ window.SITE_DATA = {
     {
       name: "龙行龘龘",
       desc: "一路跑着，突然摔了个跟头",
-      image: "./assets/longxing.webp"
+      image: "./assets/longxing.gif"
     },
     {
       name: "侧眼看你",
