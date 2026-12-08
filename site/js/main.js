@@ -92,6 +92,7 @@
       var li = document.createElement("li");
       li.className = "skill-card";
       li.style.animationDelay = (index * 70) + "ms";
+      li.style.setProperty("--focus", skill.focus || "50% 22%");
 
       var thumb = document.createElement("div");
       thumb.className = "skill-thumb";

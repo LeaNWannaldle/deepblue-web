@@ -1,4 +1,4 @@
-window.SITE_DATA = {
+﻿window.SITE_DATA = {
   profile: {
     nickname: "蛙？哇！",
     tagline: "一只住在黄色宇宙里的奶蛙，负责接住所有想说的话",
@@ -13,32 +13,38 @@ window.SITE_DATA = {
     {
       name: "捧腹大笑",
       desc: "笑到弯腰，接一个确实好笑的梗",
-      image: "./assets/pengfu.gif"
+      image: "./assets/pengfu.gif",
+      focus: "50% 22%"
     },
     {
       name: "点赞",
       desc: "把大拇指伸到镜头前，给你一个大赞",
-      image: "./assets/dianzan.gif"
+      image: "./assets/dianzan.gif",
+      focus: "48% 20%"
     },
     {
       name: "变成奶蛋",
       desc: "缩成一颗圆滚滚的奶蛋，安静待着",
-      image: "./assets/naidan.webp"
+      image: "./assets/naidan.webp",
+      focus: "50% 38%"
     },
     {
       name: "龙行龘龘",
       desc: "一路跑着，突然摔了个跟头",
-      image: "./assets/longxing.gif"
+      image: "./assets/longxing.gif",
+      focus: "50% 22%"
     },
     {
       name: "侧眼看你",
       desc: "双手放在肚前，侧眼观察一下",
-      image: "./assets/ceyan.webp"
+      image: "./assets/ceyan.webp",
+      focus: "50% 16%"
     },
     {
       name: "奶问",
       desc: "一手抬起，认真打个招呼",
-      image: "./assets/naiwen.webp"
+      image: "./assets/naiwen.webp",
+      focus: "50% 20%"
     }
   ],
 

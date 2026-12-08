@@ -373,11 +373,19 @@ code {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  transition: transform .25s ease;
+  transition: transform .45s cubic-bezier(.2, .8, .3, 1);
 }
 
-.skill-card:hover .skill-thumb img {
-  transform: scale(1.08) rotate(-3deg);
+.skill-thumb img[src$=".webp"] {
+  transform-origin: var(--focus, 50% 22%);
+}
+
+.skill-card:hover .skill-thumb img[src$=".webp"] {
+  transform: scale(2.4);
+}
+
+.skill-card:hover .skill-thumb img[src$=".gif"] {
+  transform: scale(1.12);
 }
 
 .skill-card:has(.skill-thumb img[src$=".webp"]) .skill-thumb {
