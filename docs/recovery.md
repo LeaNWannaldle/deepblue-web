@@ -40,8 +40,7 @@ python -m http.server 8000 --directory site
 
 v0.1.0
 
-## 四、几个 Git 命令分别干什么
-
+## 四、clone、pull、commit、push、revert 各自用于什么场景
 - `clone`：把远程仓库完整下载到本地，得到一个能直接用的副本
 - `pull`：把远程仓库的新提交拉到本地
 - `commit`：把当前改动存成一条本地记录
