@@ -1,9 +1,9 @@
 window.SITE_DATA = {
   profile: {
-    nickname: "奶娃",
+    nickname: "蛙？哇！",
     tagline: "一只住在黄色宇宙里的奶蛙，负责接住所有想说的话",
     intro:
-      "这个站点是奶娃的自我介绍页。从上到下依次是介绍、六种随时可以摆出来的姿势、做过的东西，以及联系方式。" +
+      "这里是一只奶蛙的自我介绍页。从上到下依次是介绍、六种随时可以摆出来的姿势、做过的东西，以及联系方式。" +
       "页面用原生 HTML、CSS 和 JavaScript 写成，数据单独放在 data.js 里。",
     email: "demo@example.com",
     github: "https://github.com/"
