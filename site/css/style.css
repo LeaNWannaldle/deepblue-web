@@ -346,8 +346,23 @@ body.is-scrolled .hero {
   transition: max-width .55s ease, border-radius .55s ease, box-shadow .55s ease, background-color .55s ease;
 }
 
+body:not(.is-scrolled) .eyebrow,
+body:not(.is-scrolled) .hero-details {
+  display: none;
+}
+
+body:not(.is-scrolled) .hero-text h1 {
+  font-size: clamp(4rem, 13vw, 9rem);
+  line-height: 1.05;
+}
+
+body.is-scrolled .eyebrow,
+body.is-scrolled .hero-details {
+  animation: fadeUp .45s ease both;
+}
+
 body:not(.is-scrolled) .hero-figure img {
-  max-width: min(620px, 66vh);
+  max-width: min(760px, 78vh);
   border-radius: 0;
   background: transparent;
   box-shadow: none;
